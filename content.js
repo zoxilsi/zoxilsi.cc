@@ -1,11 +1,7 @@
-// The portfolio's project content. Add or reorder entries here.
 export const projects = [
   {
     name: 'studio',
-    tagline: 'Mesh gradients, made yours.',
-    description: 'Shape mesh gradients in your browser, then export them for your next design.',
-    group: 'Design',
-    category: 'Design · Gradients',
+    description: 'Make mesh gradients in your browser and export them.',
     date: '2025',
     number: '01',
     url: 'https://studio.zoxilsi.cc/',
@@ -15,10 +11,7 @@ export const projects = [
   },
   {
     name: 'BananaCV',
-    tagline: 'A fresh pair of eyes.',
-    description: 'Get a second opinion on your résumé, with clear feedback before you hit send.',
-    group: 'Career',
-    category: 'Career · Résumé feedback',
+    description: 'Honest feedback on your résumé before you apply.',
     date: '2025',
     number: '02',
     url: 'https://bananacv.fun/',
@@ -28,10 +21,7 @@ export const projects = [
   },
   {
     name: 'Linara',
-    tagline: 'Less syntax. More doing.',
-    description: 'An AI terminal built in Rust. Describe what you want to do in plain English.',
-    group: 'Workflow',
-    category: 'Workflow · Terminal',
+    description: 'An AI terminal. Say what you want in plain English.',
     date: '2025',
     number: '03',
     url: 'https://github.com/zoxilsi/Linara-Terminal',
@@ -41,10 +31,7 @@ export const projects = [
   },
   {
     name: 'malluKey',
-    tagline: 'Type Malayalam without the hunt.',
-    description: 'Get comfortable typing in Malayalam with an interactive keyboard and practice sessions.',
-    group: 'Language',
-    category: 'Language · Typing practice',
+    description: 'Learn to type Malayalam with guided practice.',
     date: '2024',
     number: '04',
     url: 'https://mallu-key.vercel.app/',
@@ -54,10 +41,7 @@ export const projects = [
   },
   {
     name: 'Vibe',
-    tagline: 'From idea to app, out loud.',
-    description: 'Turn an idea into a working app with AI, prompts, and a little experimentation.',
-    group: 'Prototyping',
-    category: 'Prototyping · AI',
+    description: 'Turn an idea into a working app with AI.',
     date: '2024',
     number: '05',
     url: 'https://github.com/zoxilsi/vibe',
@@ -67,10 +51,7 @@ export const projects = [
   },
   {
     name: 'MCA Study Materials',
-    tagline: 'Notes, shared when it counts.',
-    description: 'A shared collection of KTU MCA notes and past papers, ready when exams are near.',
-    group: 'Learning',
-    category: 'Learning · Study resources',
+    description: 'KTU MCA notes and past papers in one place.',
     date: '2024',
     number: '06',
     url: 'https://mca-rit.vercel.app/',

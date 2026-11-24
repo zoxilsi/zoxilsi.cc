@@ -52,9 +52,8 @@ function projectImage(project) {
 
 function timelineRow(project) {
   const row = element('article', 'timeline-row');
-  row.dataset.group = project.group;
   const meta = element('div', 'timeline-meta');
-  meta.append(element('p', 'timeline-date', project.date), element('p', '', project.category));
+  meta.append(element('p', 'timeline-date', project.date));
   const main = element('div', 'timeline-main');
   const copy = element('div', 'timeline-copy');
   const title = element('h3', 'timeline-title');
@@ -63,7 +62,7 @@ function timelineRow(project) {
   arrow.setAttribute('aria-hidden', 'true');
   titleLink.append(' ', arrow);
   title.append(titleLink);
-  copy.append(title, element('p', 'timeline-tagline', project.tagline), element('p', 'timeline-description', project.description));
+  copy.append(title, element('p', 'timeline-description', project.description));
   const thumb = element('div', 'timeline-thumb');
   thumb.append(projectImage(project));
   main.append(copy, thumb);
@@ -73,31 +72,7 @@ function timelineRow(project) {
 
 function renderWorkTimeline() {
   const timeline = byId('work-timeline');
-  const tabs = byId('filter-tabs');
-  if (!timeline) return;
-
-  const rows = projects.map(project => ({ project, row: timelineRow(project) }));
-  timeline.replaceChildren(...rows.map(entry => entry.row));
-
-  if (!tabs) return;
-  const groups = ['All', ...new Set(projects.map(project => project.group))];
-  const buttons = groups.map(group => {
-    const count = group === 'All' ? projects.length : projects.filter(project => project.group === group).length;
-    const button = element('button', 'filter-tab');
-    button.type = 'button';
-    button.setAttribute('aria-pressed', String(group === 'All'));
-    button.dataset.group = group;
-    button.append(group, ' ', element('span', '', String(count)));
-    button.addEventListener('click', () => {
-      for (const other of buttons) other.setAttribute('aria-pressed', String(other === button));
-      for (const { project, row } of rows) {
-        row.hidden = group !== 'All' && project.group !== button.dataset.group;
-      }
-      announce(`Showing ${group === 'All' ? 'all projects' : `${group} projects`}.`);
-    });
-    return button;
-  });
-  tabs.replaceChildren(...buttons);
+  if (timeline) timeline.replaceChildren(...projects.map(timelineRow));
 }
 
 renderWorkTimeline();
