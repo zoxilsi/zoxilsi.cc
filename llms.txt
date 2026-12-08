@@ -11,7 +11,7 @@
 
 ## Pages
 
-- [Home](https://www.zoxilsi.cc/): Who zoxilsi is: bio, portrait, what is happening now, a sound board, selected projects, experience, and education.
+- [Home](https://www.zoxilsi.cc/): Who zoxilsi is: bio, portrait, what is happening now, selected projects, experience, and education.
 - [Work](https://www.zoxilsi.cc/work): Eduport and every project, with screenshots and links.
 - [Contact](https://www.zoxilsi.cc/contact): Email address and social profiles.
 

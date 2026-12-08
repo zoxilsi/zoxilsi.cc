@@ -33,103 +33,10 @@ import('./icons.js').then(icons => {
       announce(on ? 'Sound on.' : 'Sound off.');
     });
   }
-  initSoundBoard(icons);
   root.dataset.icons = 'ready';
 }, () => {
   root.dataset.icons = 'unavailable';
 });
-
-/* ── Sound board (homepage) ────────────────────────────────────────────── */
-
-function initSoundBoard({ isSoundOn, soundOf, wiggle }) {
-  const board = byId('sound-board');
-  if (!board) return;
-  const tiles = [...board.querySelectorAll('.tile')];
-  const note = byId('board-note');
-  const ringing = new WeakMap();
-  let touched = false;
-  let lastTouchTile = null;
-
-  // One tile in the tab order; arrow keys move between them (toolbar pattern).
-  const focusable = tile => {
-    for (const other of tiles) other.tabIndex = other === tile ? 0 : -1;
-  };
-  focusable(tiles[0]);
-
-  function ring(tile) {
-    const icon = tile.querySelector('jigg-icon');
-    if (!icon) return;
-    touched = true;
-    icon.play?.();
-    if (note) note.textContent = isSoundOn() ? `${tile.getAttribute('aria-label').toLowerCase()} · sounds like ${soundOf(icon.getAttribute('name'))}` : 'sound’s off. switch it on up top';
-    tile.classList.add('is-ringing');
-    clearTimeout(ringing.get(tile));
-    ringing.set(tile, setTimeout(() => tile.classList.remove('is-ringing'), 520));
-  }
-
-  const tileAt = (x, y) => document.elementFromPoint(x, y)?.closest?.('.tile');
-  let pointerType = '';
-
-  board.addEventListener('pointerover', event => {
-    if (event.pointerType !== 'mouse') return;
-    const tile = event.target.closest('.tile');
-    if (tile && !tile.contains(event.relatedTarget)) ring(tile);
-  });
-  // Touch: tap a tile, or slide a finger along the row to play each in turn.
-  board.addEventListener('pointerdown', event => {
-    pointerType = event.pointerType;
-    if (event.pointerType === 'mouse') return;
-    lastTouchTile = event.target.closest('.tile');
-    if (lastTouchTile) ring(lastTouchTile);
-  });
-  board.addEventListener('pointermove', event => {
-    if (event.pointerType === 'mouse' || !lastTouchTile) return;
-    const tile = tileAt(event.clientX, event.clientY);
-    if (tile && tile !== lastTouchTile && board.contains(tile)) {
-      lastTouchTile = tile;
-      ring(tile);
-    }
-  });
-  for (const type of ['pointerup', 'pointercancel']) board.addEventListener(type, () => { lastTouchTile = null; });
-  // A mouse click plays it again; Enter and Space arrive as clicks with no pointer.
-  board.addEventListener('click', event => {
-    const tile = event.target.closest('.tile');
-    if (!tile) return;
-    focusable(tile);
-    if (event.detail === 0 || pointerType === 'mouse') ring(tile);
-  });
-  board.addEventListener('focusin', event => {
-    const tile = event.target.closest('.tile');
-    if (!tile) return;
-    focusable(tile);
-    if (tile.matches(':focus-visible')) ring(tile);
-  });
-  board.addEventListener('keydown', event => {
-    const index = tiles.indexOf(event.target);
-    if (index < 0) return;
-    const next = { ArrowRight: index + 1, ArrowDown: index + 1, ArrowLeft: index - 1, ArrowUp: index - 1, Home: 0, End: tiles.length - 1 }[event.key];
-    if (next === undefined) return;
-    event.preventDefault();
-    tiles[(next + tiles.length) % tiles.length].focus();
-  });
-
-  // Until someone plays it, a tile now and then wiggles (silently) to show
-  // the board is alive. It stops after a few, or as soon as it's played.
-  if (reducedMotion.matches || !('IntersectionObserver' in window)) return;
-  let visible = false;
-  let wiggles = 0;
-  let last = -1;
-  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; }, { threshold: 0.6 }).observe(board);
-  const idle = setInterval(() => {
-    if (touched || wiggles >= 8) { clearInterval(idle); return; }
-    if (!visible || document.hidden) return;
-    let pick;
-    do pick = Math.floor(Math.random() * tiles.length); while (pick === last);
-    last = pick;
-    wiggles += 1;
-    wiggle(tiles[pick].querySelector('jigg-icon'));
-  }, 2200);
-}
 
 /* ── Reveal on scroll ──────────────────────────────────────────────────── */
 

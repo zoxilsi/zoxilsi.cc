@@ -2,12 +2,12 @@
 
 A personal portfolio for zoxilsi (Abhijith T), built around Abhijith’s products, experiments, and portrait from [zoxilsi.cc](https://www.zoxilsi.cc/).
 
-The design is one white page and a single, quiet reading column. The homepage asks “Can I code happiness?”, then introduces zoxilsi beside a polaroid portrait, says what is happening now, and goes on to a row of twelve icons to play, the projects as simple rows, experience, and education. Section labels are handwritten. Colour is kept for small moments: the brand dot, link underlines, and a sound-board tile while it plays. /work and /contact follow the same restraint.
+The design is one white page and a single, quiet reading column. The homepage asks “Can I code happiness?”, then introduces zoxilsi beside a polaroid portrait, says what is happening now, and goes on to the projects as simple rows, experience, and education. Section labels are handwritten. Colour is kept for small moments: the brand dot, link underlines, and the live dot beside Eduport. /work and /contact follow the same restraint.
 
 ## What’s new in 4.0
 
-- **The profile is the homepage.** What used to be /about (portrait, bio, now, experience, education) now opens the site, together with the sound board and projects. /about redirects permanently to /, so old links keep working.
-- **Sound on by default**, with a header switch and a playable sound board.
+- **The profile is the homepage.** What used to be /about (portrait, bio, now, experience, education) now opens the site, together with the projects. /about redirects permanently to /, so old links keep working.
+- **Sound on by default**, with a header switch.
 - **Built for search and AI answer engines**: static HTML for every page, structured data, `robots.txt`, `sitemap.xml`, and `llms.txt`, all generated from one file.
 - **Faster**: bundled, minified, hashed scripts, inlined CSS, and only the icon drawings the site uses.
 
@@ -16,7 +16,6 @@ The design is one white page and a single, quiet reading column. The homepage as
 Icons are free [Jiggicons](https://jiggicons.com). Each one springs into motion and plays a short spatial sound made in the browser with Web Audio. An icon plays when the pointer enters, or keyboard focus reaches, the link, button, or labelled element around it.
 
 - **Sound is on by default**, as on jiggicons.com. The header switch reads “Sound on” or “Sound off”, and turning it off is remembered across pages and visits. Browsers allow audio only after a click or key press, so on each new page hovering is silent until the visitor’s first click or key press; from then on every hover sounds.
-- **The sound board** on the homepage is twelve icons in colour order, each struck in a different material (a heartbeat, brass, water, paper, rubber, and so on). Hover, click, or tap a tile to hear it; on a phone, slide a finger along the row to play each in turn; with a keyboard, Tab to the board and use the arrow keys. The note underneath names what you just heard. Tiles are grey at rest and show their colour only while they play. Until someone plays it, a tile now and then wiggles silently, up to eight times.
 - **Motion follows `prefers-reduced-motion`.** With reduced motion, icons stay still and nothing fades in.
 - **Only what is used is shipped.** `icons.js` imports each icon by name. The production build bundles the Jiggicons runtime and exactly those icons into one script, keeping only the outline and solid drawings the site uses (about 18 KB gzipped), and loads it after the page has painted.
 
@@ -88,13 +87,13 @@ Stop the development server first, or pass `-- --port 3001` to use a different p
 ## Make it yours
 
 - `content.js`: who zoxilsi is, each page’s title and description, the production address, and the projects (names, descriptions, screenshots, URLs, icons). Run `npm run render` after editing.
-- `index.html`: the question, bio with a polaroid portrait, what’s happening now, the sound board, project rows, experience, and education.
+- `index.html`: the question, bio with a polaroid portrait, what’s happening now, project rows, experience, and education.
 - `work.html`: Eduport, then every project with its screenshot.
 - `contact.html`: email with a copy button, and social profiles.
 - `404.html`: the page for unknown addresses.
 - `icons.js`: the Jiggicons the site uses, and the sound on/off setting.
 - `styles.css`: the palette (variables at the top), layout, type, and motion.
-- `app.js`: the sound switch and sound board, reveal on scroll, email copy, and local time.
+- `app.js`: the sound switch, reveal on scroll, email copy, and local time.
 - `visitor-counter.js`: fetches and displays the shared visitor total in the footer.
 - `api/visitors.js`: same-origin Vercel endpoint for the persistent shared counter.
 - `scripts/render.mjs`: writes the generated parts of each page, `robots.txt`, `sitemap.xml`, and `llms.txt` from `content.js`.

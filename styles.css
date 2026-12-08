@@ -5,7 +5,7 @@
 /* ── Tokens ────────────────────────────────────────────────────────────── */
 
 /* One white page. Colour is kept for small moments: the brand dot, link
-   underlines, and a sound-board tile while it plays. */
+   underlines, and the live dot. */
 :root {
   color-scheme: light;
   --bg: #ffffff;
@@ -132,36 +132,6 @@ jigg-icon > svg { width: 100%; height: 100%; overflow: visible; }
 #local-time { color: var(--ink); font-family: var(--mono); font-size: 12.5px; font-variant-numeric: tabular-nums; }
 .meta-zone { margin-left: 2px; }
 
-/* ── Sound board ───────────────────────────────────────────────────────── */
-
-/* Twelve icons in a row, in colour order. Grey at rest; a tile shows its
-   colour only while it plays. */
-html:not(.js) .play { display: none; }
-.board { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 6px; touch-action: pan-y; }
-.tile {
-  --tint: oklch(.955 .035 var(--h));
-  --hue: oklch(.6 .17 var(--h));
-  display: grid;
-  place-items: center;
-  aspect-ratio: 1;
-  min-width: 0;
-  padding: 0;
-  border: 0;
-  border-radius: 12px;
-  background: var(--fill);
-  color: var(--ink);
-  transition: background-color 700ms var(--ease-out), color 700ms var(--ease-out), transform 300ms var(--ease-spring);
-}
-.tile jigg-icon { --s: 20px; pointer-events: none; }
-.tile:focus-visible { outline-offset: 2px; border-radius: 12px; }
-.tile:active { transform: scale(.9); }
-.tile.is-ringing { background: var(--tint); color: var(--hue); transition-duration: 90ms; }
-.board-note { min-height: 1.2em; margin-top: 10px; color: var(--muted); font-family: var(--hand-font); font-size: 20px; font-weight: 500; line-height: 1.2; }
-
-.reveal-ready .board-wrap:not(.is-in) .tile { opacity: 0; }
-.board-wrap.is-in .tile { animation: tile-in 620ms var(--ease-spring) both; animation-delay: calc(var(--n, 0) * 32ms + 180ms); }
-@keyframes tile-in { from { opacity: 0; scale: .6; } }
-
 /* ── Sections ──────────────────────────────────────────────────────────── */
 
 .section { margin-top: var(--section); }
@@ -169,7 +139,7 @@ html:not(.js) .play { display: none; }
 .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 10px; }
 .label { display: inline-flex; align-items: center; gap: 7px; color: var(--muted); font-family: var(--hand-font); font-size: 23px; font-weight: 500; line-height: 1; transition: color 200ms; }
 .label jigg-icon { --s: 17px; translate: 0 1px; }
-.section-link { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 13.5px; text-decoration: none; transition: color 150ms; }
+.section-link { display: inline-flex; align-items: center; gap: 6px; padding-block: 5px; margin-block: -5px; color: var(--muted); font-size: 13.5px; text-decoration: none; transition: color 150ms; }
 
 /* ── Projects: rows on the homepage ────────────────────────────────────── */
 
@@ -190,7 +160,7 @@ html:not(.js) .play { display: none; }
 .shot { display: flex; flex-direction: column; overflow: hidden; aspect-ratio: 16 / 11; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--bg); transition: border-color 200ms, box-shadow 300ms var(--ease-out), transform 300ms var(--ease-out); }
 .shot-bar { display: flex; align-items: center; gap: 5px; flex-shrink: 0; height: 24px; padding-inline: 10px; border-bottom: 1px solid var(--line); background: var(--fill); }
 .shot-bar i { width: 6px; height: 6px; border-radius: 50%; background: var(--line-strong); }
-.shot-bar span { min-width: 0; margin-left: 6px; overflow: hidden; color: var(--faint); font-family: var(--mono); font-size: 10.5px; text-overflow: ellipsis; white-space: nowrap; }
+.shot-bar span { min-width: 0; margin-left: 6px; overflow: hidden; color: var(--faint); font-family: var(--mono); font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
 .shot img { flex: 1; width: 100%; min-height: 0; object-fit: cover; object-position: top; }
 .shot-head { display: flex; align-items: center; gap: 8px; margin-top: 12px; color: var(--ink); }
 .shot-head jigg-icon { --s: 16px; }
@@ -303,8 +273,6 @@ html:not(.js) .play { display: none; }
   .site-nav a:hover { color: var(--ink); background: var(--fill); }
   .sound-toggle:hover { color: var(--ink); background: var(--fill); }
 
-  .tile:hover { background: var(--tint); color: var(--hue); transition-duration: 160ms; }
-
   .prose a:hover, .link:hover { text-decoration-color: var(--accent); }
   .label[data-jiggicon-trigger]:hover { color: var(--ink); }
   .section-link:hover { color: var(--ink); }
@@ -348,8 +316,6 @@ html:not(.js) .play { display: none; }
   .sound-text { display: none; }
   .sound-toggle { padding-inline: 8px; }
   .prose p, .lede { font-size: 15.5px; }
-  .board { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
-  .tile jigg-icon { --s: 22px; }
   .shots { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .row { flex-wrap: wrap; gap: 2px 12px; }
   .row-title { flex: 1 1 100%; }
