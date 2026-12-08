@@ -55,7 +55,7 @@ export const pages = {
     title: 'zoxilsi · Abhijith T, product manager who codes',
     description: 'zoxilsi (Abhijith T) is a product manager who codes, building learning products at Eduport. Projects: studio, BananaCV, Linara, malluKey.',
     type: 'ProfilePage',
-    summary: 'Who zoxilsi is: bio, portrait, what is happening now, a sound board, selected projects, experience, and education.',
+    summary: 'Who zoxilsi is: bio, portrait, what is happening now, selected projects, experience, and education.',
   },
   work: {
     path: '/work',
