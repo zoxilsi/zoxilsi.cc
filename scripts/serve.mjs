@@ -5,7 +5,11 @@ import { fileURLToPath } from 'node:url';
 import { randomBytes } from 'node:crypto';
 import { createVisitorStore } from './visitor-store.mjs';
 
-const root = fileURLToPath(new URL(process.argv.includes('--dist') ? '../dist/' : '../', import.meta.url));
+const serveDist = process.argv.includes('--dist');
+const root = fileURLToPath(new URL(serveDist ? '../dist/' : '../', import.meta.url));
+// In development the Jiggicons runtime is served straight from node_modules;
+// the build copies it to dist/vendor/jiggicons/.
+const jiggicons = fileURLToPath(new URL('../node_modules/jiggicons/', import.meta.url));
 const portIndex = process.argv.indexOf('--port');
 const port = Number(portIndex > -1 ? process.argv[portIndex + 1] : process.env.PORT || 3000);
 const host = process.env.HOST || '127.0.0.1';
@@ -15,16 +19,19 @@ const visitorStore = createVisitorStore({
     : fileURLToPath(new URL('../.data/visitors.json', import.meta.url)),
   mode: process.env.VISITOR_COUNT_MODE || 'unique',
 });
-const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.woff2': 'font/woff2', '.ttf': 'font/ttf', '.txt': 'text/plain; charset=utf-8' };
+const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.woff2': 'font/woff2', '.ttf': 'font/ttf', '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml; charset=utf-8' };
 const pages = new Map([
   ['/', 'index.html'],
   ['/work', 'work.html'],
-  ['/about', 'about.html'],
   ['/contact', 'contact.html'],
 ]);
+// The about page became the homepage in v4; old links land there.
 const pageAliases = new Map([
   ['/index.html', '/'],
-  ...['work', 'about', 'contact'].flatMap(page => [
+  ['/about', '/'],
+  ['/about.html', '/'],
+  ['/about/', '/'],
+  ...['work', 'contact'].flatMap(page => [
     [`/${page}.html`, `/${page}`],
     [`/${page}/`, `/${page}`],
   ]),
@@ -94,8 +101,12 @@ const server = createServer(async (request, response) => {
       response.writeHead(308, { Location: `${pageAliases.get(pathname)}${url.search}` }).end();
       return;
     }
-    const file = resolve(root, pages.get(pathname) || `.${pathname}`);
-    if (!file.startsWith(root.endsWith(sep) ? root : root + sep)) {
+    const vendored = !serveDist && /^\/vendor\/jiggicons\/(?:src\/|icons\/|LICENSE\.md$)/.test(pathname);
+    const base = vendored ? jiggicons : root;
+    const file = vendored
+      ? resolve(jiggicons, `.${pathname.slice('/vendor/jiggicons'.length)}`)
+      : resolve(root, pages.get(pathname) || `.${pathname}`);
+    if (!file.startsWith(base.endsWith(sep) ? base : base + sep)) {
       response.writeHead(403).end('Forbidden');
       return;
     }
@@ -104,11 +115,14 @@ const server = createServer(async (request, response) => {
     response.writeHead(200, { 'Content-Type': types[extname(file)] || 'application/octet-stream', 'Cache-Control': 'no-cache', 'X-Content-Type-Options': 'nosniff' });
     response.end(await readFile(file));
   } catch {
-    response.writeHead(404, { 'Content-Type': 'text/plain' }).end('Not found');
+    // Like Vercel: unknown paths get the site's own 404 page.
+    const notFound = await readFile(resolve(root, '404.html')).catch(() => null);
+    if (notFound) response.writeHead(404, { 'Content-Type': types['.html'], 'Cache-Control': 'no-cache' }).end(notFound);
+    else response.writeHead(404, { 'Content-Type': 'text/plain' }).end('Not found');
   }
 });
 server.on('error', error => {
   console.error(error.code === 'EADDRINUSE' ? `Port ${port} is busy. Try npm run dev -- --port ${port + 1}` : error.message);
   process.exitCode = 1;
 });
-server.listen(port, host, () => console.log(`\n  zoxilsi — http://localhost:${port}\n  ${process.argv.includes('--dist') ? 'Serving production build' : 'Local development · refresh to see changes'}\n`));
+server.listen(port, host, () => console.log(`\n  zoxilsi — http://localhost:${port}\n  ${serveDist ? 'Serving production build' : 'Local development · refresh to see changes'}\n`));

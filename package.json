@@ -1,17 +1,24 @@
 {
   "name": "zoxilsi-portfolio",
-  "version": "3.0.1",
+  "version": "4.0.0",
   "private": true,
   "type": "module",
   "description": "A personal corner of the internet. Built for zoxilsi.",
   "scripts": {
-    "dev": "node scripts/serve.mjs",
+    "dev": "node scripts/render.mjs && node scripts/serve.mjs",
     "start": "node scripts/serve.mjs",
+    "render": "node scripts/render.mjs",
     "build": "node scripts/build.mjs",
     "preview": "node scripts/serve.mjs --dist",
     "test": "node --test scripts/*.test.mjs"
   },
   "engines": {
     "node": ">=20"
+  },
+  "dependencies": {
+    "jiggicons": "0.1.3"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
   }
 }

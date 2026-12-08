@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://www.zoxilsi.cc/</loc>
+    <image:image><image:loc>https://www.zoxilsi.cc/assets/portrait.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.zoxilsi.cc/work</loc>
+    <image:image><image:loc>https://www.zoxilsi.cc/assets/projects/studio.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.zoxilsi.cc/assets/projects/bananacv.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.zoxilsi.cc/assets/projects/linara.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.zoxilsi.cc/assets/projects/mallukey.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.zoxilsi.cc/assets/projects/vibe.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.zoxilsi.cc/assets/projects/mca.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.zoxilsi.cc/contact</loc>
+  </url>
+</urlset>
