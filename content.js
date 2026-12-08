@@ -1,70 +1,150 @@
-export const projects = [
-  {
-    name: 'studio',
-    description: 'Make mesh gradients in your browser and export them.',
-    date: '2025',
-    number: '01',
-    url: 'https://studio.zoxilsi.cc/',
-    image: './assets/projects/studio.webp?v=2',
-    width: 960,
-    height: 551,
-  },
-  {
-    name: 'BananaCV',
-    description: 'Honest feedback on your résumé before you apply.',
-    date: '2025',
-    number: '02',
-    url: 'https://bananacv.fun/',
-    image: './assets/projects/bananacv.webp?v=2',
-    width: 960,
-    height: 499,
-  },
-  {
-    name: 'Linara',
-    description: 'An AI terminal. Say what you want in plain English.',
-    date: '2025',
-    number: '03',
-    url: 'https://github.com/zoxilsi/Linara-Terminal',
-    image: './assets/projects/linara.webp?v=2',
-    width: 960,
-    height: 499,
-  },
-  {
-    name: 'malluKey',
-    description: 'Learn to type Malayalam with guided practice.',
-    date: '2024',
-    number: '04',
-    url: 'https://mallu-key.vercel.app/',
-    image: './assets/projects/mallukey.webp?v=2',
-    width: 960,
-    height: 499,
-  },
-  {
-    name: 'Vibe',
-    description: 'Turn an idea into a working app with AI.',
-    date: '2024',
-    number: '05',
-    url: 'https://github.com/zoxilsi/vibe',
-    image: './assets/projects/vibe.webp?v=2',
-    width: 960,
-    height: 544,
-  },
-  {
-    name: 'MCA Study Materials',
-    description: 'KTU MCA notes and past papers in one place.',
-    date: '2024',
-    number: '06',
-    url: 'https://mca-rit.vercel.app/',
-    image: './assets/projects/mca.webp?v=2',
-    width: 960,
-    height: 509,
-  },
+// Everything the site says about zoxilsi, in one place. scripts/render.mjs
+// turns it into each page's <head> (titles, link previews, structured data),
+// the project rows and cards, robots.txt, sitemap.xml, and llms.txt.
+// After editing, run `npm run render` (npm run dev and npm run build do it
+// too); `npm test` fails if a page is out of date.
+
+// The production address. Canonical URLs, the sitemap, and structured data
+// all use it, so change it here if the site moves.
+export const site = {
+  url: 'https://www.zoxilsi.cc',
+  name: 'zoxilsi',
+  language: 'en',
+  // The link preview image: 1200 × 630.
+  image: { path: '/assets/og.png', width: 1200, height: 630, alt: 'zoxilsi. Can I code happiness?' },
+};
+
+// Only facts the pages themselves state.
+export const person = {
+  name: 'Abhijith T',
+  alternateName: 'zoxilsi',
+  description: 'A product manager who codes, building learning products at Eduport, somewhere between design, code, and AI.',
+  jobTitle: 'Product Engineer',
+  worksFor: { name: 'Eduport', url: 'https://eduport.ai' },
+  region: 'Kerala',
+  country: 'IN',
+  image: { path: '/assets/portrait.webp', width: 920, height: 1137 },
+  knowsAbout: ['Product management', 'Product engineering', 'Web development', 'Interface design', 'AI products', 'EdTech'],
+};
+
+// Also written out in index.html.
+export const experience = [
+  { role: 'Product Engineer', place: 'Eduport', dates: 'Aug 2026 – now', start: '2026-08' },
+  { role: 'Product Manager', place: 'Eduport', dates: 'May – Aug 2026', start: '2026-05', end: '2026-08' },
+];
+
+export const education = [
+  { degree: 'Master of Computer Applications', place: 'Rajiv Gandhi Institute of Technology', dates: '2024 – 2026' },
+  { degree: 'Bachelor of Computer Science', place: 'Kannur University' },
 ];
 
 export const socials = {
   github: 'https://github.com/zoxilsi',
   linkedin: 'https://linkedin.com/in/zoxilsi',
   twitter: 'https://x.com/zoxilsi',
+  instagram: 'https://instagram.com/zoxilsi',
   email: 'hey.abhijith@gmail.com',
 };
 
+// Each page's title and description, as search results and link previews
+// show them. Keep descriptions under about 160 characters.
+export const pages = {
+  home: {
+    path: '/',
+    file: 'index.html',
+    title: 'zoxilsi · Abhijith T, product manager who codes',
+    description: 'zoxilsi (Abhijith T) is a product manager who codes, building learning products at Eduport. Projects: studio, BananaCV, Linara, malluKey.',
+    type: 'ProfilePage',
+    summary: 'Who zoxilsi is: bio, portrait, what is happening now, a sound board, selected projects, experience, and education.',
+  },
+  work: {
+    path: '/work',
+    file: 'work.html',
+    title: 'Work by zoxilsi · Eduport, studio, BananaCV, Linara',
+    description: 'Products and experiments by zoxilsi (Abhijith T): learning tools at Eduport, plus studio, BananaCV, Linara, malluKey, Vibe, and MCA Study Materials.',
+    type: 'CollectionPage',
+    name: 'Work',
+    summary: 'Eduport and every project, with screenshots and links.',
+  },
+  contact: {
+    path: '/contact',
+    file: 'contact.html',
+    title: 'Contact zoxilsi · Abhijith T',
+    description: 'Say hello to zoxilsi (Abhijith T). Email hey.abhijith@gmail.com, or find zoxilsi on GitHub, LinkedIn, X, and Instagram.',
+    type: 'ContactPage',
+    name: 'Contact',
+    summary: 'Email address and social profiles.',
+  },
+  notFound: {
+    path: '/404',
+    file: '404.html',
+    title: 'Page not found · zoxilsi',
+    description: 'This page does not exist. Head back to zoxilsi’s homepage.',
+    noindex: true,
+  },
+};
+
+// Projects shown on /work, in order; the first four also appear on the
+// homepage. icon is a Jiggicon name registered in icons.js.
+export const projects = [
+  {
+    name: 'studio',
+    description: 'Make mesh gradients in your browser and export them.',
+    date: '2025',
+    url: 'https://studio.zoxilsi.cc/',
+    image: '/assets/projects/studio.webp',
+    width: 960,
+    height: 551,
+    icon: 'palette',
+  },
+  {
+    name: 'BananaCV',
+    description: 'Honest feedback on your résumé before you apply.',
+    date: '2025',
+    url: 'https://bananacv.fun/',
+    image: '/assets/projects/bananacv.webp',
+    width: 960,
+    height: 499,
+    icon: 'campfire',
+  },
+  {
+    name: 'Linara',
+    description: 'An AI terminal. Say what you want in plain English.',
+    date: '2025',
+    url: 'https://github.com/zoxilsi/Linara-Terminal',
+    image: '/assets/projects/linara.webp',
+    width: 960,
+    height: 499,
+    icon: 'laptop',
+  },
+  {
+    name: 'malluKey',
+    description: 'Learn to type Malayalam with guided practice.',
+    date: '2024',
+    url: 'https://mallu-key.vercel.app/',
+    image: '/assets/projects/mallukey.webp',
+    width: 960,
+    height: 499,
+    icon: 'key',
+  },
+  {
+    name: 'Vibe',
+    description: 'Turn an idea into a working app with AI.',
+    date: '2024',
+    url: 'https://github.com/zoxilsi/vibe',
+    image: '/assets/projects/vibe.webp',
+    width: 960,
+    height: 544,
+    icon: 'rocket',
+  },
+  {
+    name: 'MCA Study Materials',
+    description: 'KTU MCA notes and past papers in one place.',
+    date: '2024',
+    url: 'https://mca-rit.vercel.app/',
+    image: '/assets/projects/mca.webp',
+    width: 960,
+    height: 509,
+    icon: 'book',
+  },
+];
