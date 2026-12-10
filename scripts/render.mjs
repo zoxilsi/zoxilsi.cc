@@ -26,7 +26,7 @@ function personNode() {
     '@type': 'Person',
     '@id': ids.person,
     name: person.name,
-    alternateName: person.alternateName,
+    alternateName: person.handle,
     description: person.description,
     url: absolute('/'),
     mainEntityOfPage: absolute(pages.home.path),
@@ -35,7 +35,7 @@ function personNode() {
       url: absolute(person.image.path),
       width: person.image.width,
       height: person.image.height,
-      caption: `${person.name}, known online as ${person.alternateName}`,
+      caption: `${person.name}, smiling, in a navy zip-up in front of a striped wall`,
     },
     jobTitle: person.jobTitle,
     worksFor: { '@type': 'Organization', name: person.worksFor.name, url: person.worksFor.url },
@@ -72,6 +72,8 @@ function graph(key) {
     isPartOf: { '@id': ids.website },
     about: { '@id': ids.person },
     primaryImageOfPage: { '@type': 'ImageObject', url: absolute(key === 'work' ? projects[0].image : person.image.path) },
+    image: { '@type': 'ImageObject', url: absolute(preview(key).path), width: preview(key).width, height: preview(key).height },
+    dateModified: site.updated,
   };
   const nodes = [
     {
@@ -79,7 +81,7 @@ function graph(key) {
       '@id': ids.website,
       url: absolute('/'),
       name: site.name,
-      alternateName: `${person.name} (${person.alternateName})`,
+      alternateName: new URL(site.url).hostname.replace(/^www\./, ''),
       description: pages.home.description,
       inLanguage: site.language,
       publisher: { '@id': ids.person },
@@ -91,7 +93,7 @@ function graph(key) {
   if (key === 'work') {
     webpage.mainEntity = {
       '@type': 'ItemList',
-      name: `Projects by ${person.alternateName}`,
+      name: `Projects by ${person.name}`,
       numberOfItems: projects.length,
       itemListElement: projects.map((project, index) => ({ '@type': 'ListItem', position: index + 1, item: projectNode(project) })),
     };
@@ -113,9 +115,13 @@ function graph(key) {
 
 /* ── Page parts ────────────────────────────────────────────────────────── */
 
+// A page's own link preview, or the site's.
+const preview = key => pages[key].image ?? site.image;
+
 function head(key) {
   const page = pages[key];
   const url = absolute(page.path);
+  const image = preview(key);
   const lines = [
     `<title>${escape(page.title)}</title>`,
     `<meta name="description" content="${escape(page.description)}" />`,
@@ -126,30 +132,39 @@ function head(key) {
     lines.push(
       '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />',
       `<link rel="canonical" href="${url}" />`,
-      `<meta name="author" content="${escape(`${person.name} (${person.alternateName})`)}" />`,
+      `<meta name="author" content="${escape(person.name)}" />`,
       `<meta property="og:type" content="${page.type === 'ProfilePage' ? 'profile' : 'website'}" />`,
       `<meta property="og:site_name" content="${escape(site.name)}" />`,
       '<meta property="og:locale" content="en_IN" />',
       `<meta property="og:url" content="${url}" />`,
       `<meta property="og:title" content="${escape(page.title)}" />`,
       `<meta property="og:description" content="${escape(page.description)}" />`,
-      `<meta property="og:image" content="${absolute(site.image.path)}" />`,
+      `<meta property="og:image" content="${absolute(image.path)}" />`,
       '<meta property="og:image:type" content="image/png" />',
-      `<meta property="og:image:width" content="${site.image.width}" />`,
-      `<meta property="og:image:height" content="${site.image.height}" />`,
-      `<meta property="og:image:alt" content="${escape(site.image.alt)}" />`,
+      `<meta property="og:image:width" content="${image.width}" />`,
+      `<meta property="og:image:height" content="${image.height}" />`,
+      `<meta property="og:image:alt" content="${escape(image.alt)}" />`,
+      `<meta property="og:updated_time" content="${site.updated}" />`,
     );
-    if (page.type === 'ProfilePage') lines.push(`<meta property="profile:username" content="${escape(person.alternateName)}" />`);
+    if (page.type === 'ProfilePage') lines.push(`<meta property="profile:username" content="${escape(person.handle.replace(/^@/, ''))}" />`);
     lines.push(
       '<meta name="twitter:card" content="summary_large_image" />',
       `<meta name="twitter:site" content="${handle(socials.twitter)}" />`,
       `<meta name="twitter:creator" content="${handle(socials.twitter)}" />`,
+      `<meta name="twitter:title" content="${escape(page.title)}" />`,
+      `<meta name="twitter:description" content="${escape(page.description)}" />`,
+      `<meta name="twitter:image" content="${absolute(image.path)}" />`,
+      `<meta name="twitter:image:alt" content="${escape(image.alt)}" />`,
       `<script type="application/ld+json">${graph(key)}</script>`,
     );
   }
   lines.push(
+    `<meta name="application-name" content="${escape(site.name)}" />`,
+    `<meta name="apple-mobile-web-app-title" content="${escape(site.name)}" />`,
+    '<link rel="icon" href="/favicon.ico" sizes="48x48" />',
     '<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=6" />',
     '<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />',
+    '<link rel="manifest" href="/site.webmanifest" />',
   );
   return lines.map(line => `    ${line}`).join('\n');
 }
@@ -194,6 +209,7 @@ function sitemap() {
   const urls = Object.entries(pages).filter(([, page]) => !page.noindex).map(([key, page]) => [
     '  <url>',
     `    <loc>${absolute(page.path)}</loc>`,
+    `    <lastmod>${site.updated}</lastmod>`,
     ...images[key].map(image => `    <image:image><image:loc>${absolute(image)}</image:loc></image:image>`),
     '  </url>',
   ].join('\n'));
@@ -207,10 +223,10 @@ ${urls.join('\n')}
 // A plain summary for language models (https://llmstxt.org).
 const llms = () => `# ${site.name}
 
-> ${site.name} is ${person.name}, a product manager who codes, based in ${person.region}, India. ${person.jobTitle} at ${person.worksFor.name} (${person.worksFor.url}), building learning products somewhere between design, code, and AI. On the side, small ideas that made it out of the notes: ${projects.map(project => project.name).join(', ')}.
+> ${person.name} is a product manager who codes, based in ${person.region}, India. ${person.jobTitle} at ${person.worksFor.name} (${person.worksFor.url}), building learning products somewhere between design, code, and AI. On the side, small ideas that made it out of the notes: ${projects.map(project => project.name).join(', ')}.
 
 - Name: ${person.name}
-- Online as: ${person.alternateName} (GitHub, LinkedIn, X, and Instagram)
+- Handle: ${person.handle} on GitHub, LinkedIn, X, and Instagram
 - Role: ${person.jobTitle} at ${person.worksFor.name}
 - Location: ${person.region}, India
 - Email: ${socials.email}
@@ -240,6 +256,25 @@ ${education.map(school => `- ${school.degree}, ${school.place}${school.dates ? `
 - Instagram: ${socials.instagram}
 `;
 
+// Name, colours, and icons for home screens and browser tabs.
+const manifest = () => JSON.stringify({
+  name: site.name,
+  short_name: site.name,
+  description: pages.home.description,
+  lang: site.language,
+  start_url: '/',
+  scope: '/',
+  display: 'browser',
+  background_color: '#ffffff',
+  theme_color: '#ffffff',
+  icons: [
+    { src: '/assets/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+    { src: '/assets/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+    { src: '/assets/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+    { src: '/assets/favicon.svg', sizes: 'any', type: 'image/svg+xml' },
+  ],
+}, null, 2) + '\n';
+
 /* ── Rendering ─────────────────────────────────────────────────────────── */
 
 function fill(html, file, name, content) {
@@ -261,6 +296,7 @@ export async function render() {
   files['robots.txt'] = robots();
   files['sitemap.xml'] = sitemap();
   files['llms.txt'] = llms();
+  files['site.webmanifest'] = manifest();
   return files;
 }
 

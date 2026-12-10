@@ -1,9 +1,9 @@
 # zoxilsi
 
-> zoxilsi is Abhijith T, a product manager who codes, based in Kerala, India. Product Engineer at Eduport (https://eduport.ai), building learning products somewhere between design, code, and AI. On the side, small ideas that made it out of the notes: studio, BananaCV, Linara, malluKey, Vibe, MCA Study Materials.
+> zoxilsi is a product manager who codes, based in Kerala, India. Product Engineer at Eduport (https://eduport.ai), building learning products somewhere between design, code, and AI. On the side, small ideas that made it out of the notes: studio, BananaCV, Linara, malluKey, Vibe, MCA Study Materials.
 
-- Name: Abhijith T
-- Online as: zoxilsi (GitHub, LinkedIn, X, and Instagram)
+- Name: zoxilsi
+- Handle: @zoxilsi on GitHub, LinkedIn, X, and Instagram
 - Role: Product Engineer at Eduport
 - Location: Kerala, India
 - Email: hey.abhijith@gmail.com

@@ -2,10 +2,12 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.zoxilsi.cc/</loc>
+    <lastmod>2026-12-08</lastmod>
     <image:image><image:loc>https://www.zoxilsi.cc/assets/portrait.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.zoxilsi.cc/work</loc>
+    <lastmod>2026-12-08</lastmod>
     <image:image><image:loc>https://www.zoxilsi.cc/assets/projects/studio.webp</image:loc></image:image>
     <image:image><image:loc>https://www.zoxilsi.cc/assets/projects/bananacv.webp</image:loc></image:image>
     <image:image><image:loc>https://www.zoxilsi.cc/assets/projects/linara.webp</image:loc></image:image>
@@ -15,5 +17,6 @@
   </url>
   <url>
     <loc>https://www.zoxilsi.cc/contact</loc>
+    <lastmod>2026-12-08</lastmod>
   </url>
 </urlset>

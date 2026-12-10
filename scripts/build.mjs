@@ -1,7 +1,7 @@
 // Builds the static site into dist/ for any static host (Vercel uses it).
 //
-// - Pages, robots.txt, sitemap.xml, and llms.txt come from render(), so the
-//   build is complete even if `npm run render` was not run.
+// - Pages, robots.txt, sitemap.xml, llms.txt, and site.webmanifest come from
+//   render(), so the build is complete even if `npm run render` was not run.
 // - JavaScript is bundled and minified by esbuild: a small entry script, plus
 //   the Jiggicons runtime and icons as one chunk that loads after first paint.
 //   File names carry a content hash, so they can be cached for a year.
@@ -50,8 +50,20 @@ const vendor = {
   },
 };
 
+const previewStyles = await esbuild.build({
+  entryPoints: [path('link-preview.css')],
+  minify: true,
+  target: ['chrome111', 'safari16.4', 'firefox113'],
+  outdir: fileURLToPath(new URL('js/', output)),
+  entryNames: '[name]-[hash]',
+  metafile: true,
+  logLevel: 'warning',
+});
+const [previewCss] = Object.keys(previewStyles.metafile.outputs).filter(file => file.endsWith('.css'));
+
 const scripts = await esbuild.build({
   entryPoints: { app: path('app.js') },
+  define: { LINK_PREVIEW_CSS: JSON.stringify('/' + previewCss.slice(previewCss.lastIndexOf('/js/') + 1)) },
   bundle: true,
   splitting: true,
   format: 'esm',
@@ -111,6 +123,7 @@ for (const [file, content] of Object.entries(files)) {
 }
 
 await cp(new URL('assets/', root), new URL('assets/', output), { recursive: true });
+await cp(new URL('favicon.ico', root), new URL('favicon.ico', output));
 await mkdir(new URL('vendor/jiggicons/', output), { recursive: true });
 await cp(join(jiggicons, 'LICENSE.md'), new URL('vendor/jiggicons/LICENSE.md', output));
 
@@ -121,6 +134,6 @@ const size = async file => {
   return `${(bytes.length / 1024).toFixed(1)} KB, ${(gzipSync(bytes).length / 1024).toFixed(1)} KB gzipped`;
 };
 console.log(`Built ${fileURLToPath(output)}`);
-for (const file of [...Object.keys(files).filter(file => file.endsWith('.html')), ...outputs.map(([file]) => urlOf(file).slice(1))]) {
+for (const file of [...Object.keys(files).filter(file => file.endsWith('.html')), ...outputs.map(([file]) => urlOf(file).slice(1)), urlOf(previewCss).slice(1)]) {
   console.log(`  ${file.padEnd(28)} ${await size(file)}`);
 }

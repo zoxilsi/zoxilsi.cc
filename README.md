@@ -1,6 +1,6 @@
 # zoxilsi · portfolio 4.0
 
-A personal portfolio for zoxilsi (Abhijith T), built around Abhijith’s products, experiments, and portrait from [zoxilsi.cc](https://www.zoxilsi.cc/).
+The personal portfolio of zoxilsi at [zoxilsi.cc](https://www.zoxilsi.cc/): products, experiments, and a portrait. zoxilsi is the only name the site uses, in the pages, the link previews, and the structured data.
 
 The design is one white page and a single, quiet reading column. The homepage asks “Can I code happiness?”, then introduces zoxilsi beside a polaroid portrait, says what is happening now, and goes on to the projects as simple rows, experience, and education. Section labels are handwritten. Colour is kept for small moments: the brand dot, link underlines, and the live dot beside Eduport. /work and /contact follow the same restraint.
 
@@ -34,10 +34,12 @@ The Jiggicons runtime is MIT licensed. The free icons may be used in personal an
 Every page is complete as plain HTML, so search engines and AI crawlers (ChatGPT, Claude, Perplexity, Gemini, Copilot) can read and cite all of it without running JavaScript. The checks follow the site section of the [OpenAEO](https://github.com/wespreadjam/openaeo) audit, and `npm test` enforces them.
 
 - **One source of truth.** `content.js` holds the facts about zoxilsi, each page’s title and description, and the projects. `scripts/render.mjs` writes them into the regions of each page marked `<!-- generated:… -->`, and writes `robots.txt`, `sitemap.xml`, and `llms.txt`. `npm run dev` and `npm run build` render first; run `npm run render` after editing `content.js` by hand. `npm test` fails if a page is out of date.
-- **Each page’s head** has a unique title and description, a canonical URL, `max-image-preview:large` so search results may show large images, Open Graph and Twitter link previews with `assets/og.png`, and schema.org JSON-LD: the `WebSite`, the `Person` (name, alias, role, employer, location, education, and the four profiles as `sameAs`), and the page itself (`ProfilePage` for the homepage, a `CollectionPage` listing every project for /work, `ContactPage`, breadcrumbs).
+- **Each page’s head** has a unique title and description, a canonical URL, `max-image-preview:large` so search results may show large images, Open Graph and X (Twitter) link previews, and schema.org JSON-LD: the `WebSite`, the `Person` (zoxilsi, the @zoxilsi handle, role, employer, location, education, and the four profiles as `sameAs`), and the page itself (`ProfilePage` for the homepage, a `CollectionPage` listing every project for /work, `ContactPage`, breadcrumbs), with `dateModified` from `site.updated` in `content.js`.
+- **Link previews.** Each page has its own 1200 × 630 card in the site’s style, with zoxilsi front and centre: `assets/og.png` (the homepage: the name, the question, and the polaroid), `assets/og-work.png` (two project screenshots), and `assets/og-contact.png` (the @zoxilsi profiles). Each has alt text, and X uses the same image.
+- **Tabs and home screens.** `favicon.ico` (16, 32, and 48 px, which Google’s results need), the SVG favicon, `apple-touch-icon.png`, and `site.webmanifest` with 192 and 512 px icons, so a saved shortcut is named and drawn as zoxilsi.
 - **Identity.** Links to GitHub, LinkedIn, X, and Instagram carry `rel="me"`, so engines connect the profiles to this site and to one person, and do not confuse zoxilsi with anyone else.
 - **`robots.txt`** welcomes everyone, names the main search and AI crawlers explicitly, keeps `/api/` out, and points to the sitemap. Training crawlers (GPTBot, Google-Extended, Applebot-Extended, CCBot) are allowed too, for the widest reach; remove them from `AI_CRAWLERS` in `scripts/render.mjs` to opt out of training while staying citable.
-- **`sitemap.xml`** lists the three pages with their images (portrait and project screenshots). **`llms.txt`** is a plain summary for language models. **`404.html`** is a real page marked `noindex`.
+- **`sitemap.xml`** lists the three pages with their last change date (`site.updated`) and their images (portrait and project screenshots). **`llms.txt`** is a plain summary for language models. **`404.html`** is a real page marked `noindex`.
 - **The production address** is `site.url` in `content.js` (`https://www.zoxilsi.cc`). Canonical URLs, the sitemap, and structured data all use it; change it there if the site moves.
 
 After deploying, measure how answer engines actually describe zoxilsi with the OpenAEO Claude Code plugin:
@@ -101,7 +103,7 @@ Stop the development server first, or pass `-- --port 3001` to use a different p
 - `scripts/serve.mjs`: serves clean local page routes, the Jiggicons runtime, the 404 page, and the local visitor backend.
 - `scripts/visitor-redis-store.mjs`: atomically records and deduplicates visitors in Redis.
 - `scripts/visitor-store.mjs`: persists visitor counts in a private JSON file for the local Node server.
-- `assets/`: locally stored images and fonts, including font licence notices, the link preview image (`og.png`), and the home-screen icon (`apple-touch-icon.png`).
+- `assets/`: locally stored images and fonts, including font licence notices, the link previews (`og.png`, `og-work.png`, `og-contact.png`), and the tab and home-screen icons (`favicon.svg`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`). `favicon.ico` sits at the root, where browsers and crawlers look for it.
 
 Type is Inter for reading, IBM Plex Mono for times, dates, and counts, and Caveat for the handwritten labels. All three are served locally and subset to Latin. Type uses relative units, so browser text-size preferences are respected. The layout accounts for phone safe areas.
 
@@ -146,4 +148,4 @@ Run the local persistence, Redis REST contract, and API checks with `npm test`. 
 
 ## Asset credits
 
-Portrait and project screenshots were retrieved from the existing zoxilsi portfolio and compressed to WebP; `assets/avatar.webp` is a crop of the portrait, and `assets/portrait-480.webp` a smaller copy for the homepage. `assets/og.png` and `assets/apple-touch-icon.png` were rendered from the site’s own type, icons, and mark. Inter, IBM Plex Mono, and Caveat are distributed under the SIL Open Font License; their notices are in `assets/fonts/`. Icons are [Jiggicons](https://jiggicons.com) free icons, used under the Jiggicons terms; the runtime's MIT licence ships with the build in `dist/vendor/jiggicons/LICENSE.md`.
+Portrait and project screenshots were retrieved from the existing zoxilsi portfolio and compressed to WebP; `assets/avatar.webp` is a crop of the portrait, and `assets/portrait-480.webp` a smaller copy for the homepage. The link previews, app icons, and `favicon.ico` were rendered from the site’s own type, icons, portrait, and mark. Inter, IBM Plex Mono, and Caveat are distributed under the SIL Open Font License; their notices are in `assets/fonts/`. Icons are [Jiggicons](https://jiggicons.com) free icons, used under the Jiggicons terms; the runtime's MIT licence ships with the build in `dist/vendor/jiggicons/LICENSE.md`.

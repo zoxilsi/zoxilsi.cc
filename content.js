@@ -10,14 +10,19 @@ export const site = {
   url: 'https://www.zoxilsi.cc',
   name: 'zoxilsi',
   language: 'en',
-  // The link preview image: 1200 × 630.
-  image: { path: '/assets/og.png', width: 1200, height: 630, alt: 'zoxilsi. Can I code happiness?' },
+  // When the content last changed: the pages' dateModified and the sitemap's
+  // lastmod. Update it with any real change to what the site says.
+  updated: '2026-12-08',
+  // The default link preview (the homepage's), 1200 × 630. Pages with their
+  // own preview set image below.
+  image: { path: '/assets/og.png', width: 1200, height: 630, alt: 'zoxilsi, a polaroid portrait, and the question “Can I code happiness?”' },
 };
 
-// Only facts the pages themselves state.
+// Only facts the pages themselves state. zoxilsi is the only name the site
+// uses.
 export const person = {
-  name: 'Abhijith T',
-  alternateName: 'zoxilsi',
+  name: 'zoxilsi',
+  handle: '@zoxilsi',
   description: 'A product manager who codes, building learning products at Eduport, somewhere between design, code, and AI.',
   jobTitle: 'Product Engineer',
   worksFor: { name: 'Eduport', url: 'https://eduport.ai' },
@@ -52,8 +57,8 @@ export const pages = {
   home: {
     path: '/',
     file: 'index.html',
-    title: 'zoxilsi · Abhijith T, product manager who codes',
-    description: 'zoxilsi (Abhijith T) is a product manager who codes, building learning products at Eduport. Projects: studio, BananaCV, Linara, malluKey.',
+    title: 'zoxilsi · product manager who codes',
+    description: 'zoxilsi is a product manager who codes, building learning products at Eduport in Kerala, India. Projects: studio, BananaCV, Linara, malluKey.',
     type: 'ProfilePage',
     summary: 'Who zoxilsi is: bio, portrait, what is happening now, selected projects, experience, and education.',
   },
@@ -61,17 +66,19 @@ export const pages = {
     path: '/work',
     file: 'work.html',
     title: 'Work by zoxilsi · Eduport, studio, BananaCV, Linara',
-    description: 'Products and experiments by zoxilsi (Abhijith T): learning tools at Eduport, plus studio, BananaCV, Linara, malluKey, Vibe, and MCA Study Materials.',
+    description: 'Products and experiments by zoxilsi: learning tools at Eduport, plus studio, BananaCV, Linara, malluKey, Vibe, and MCA Study Materials.',
     type: 'CollectionPage',
+    image: { path: '/assets/og-work.png', width: 1200, height: 630, alt: 'Work by zoxilsi: ideas that made it out of my notes, with screenshots of studio and BananaCV.' },
     name: 'Work',
     summary: 'Eduport and every project, with screenshots and links.',
   },
   contact: {
     path: '/contact',
     file: 'contact.html',
-    title: 'Contact zoxilsi · Abhijith T',
-    description: 'Say hello to zoxilsi (Abhijith T). Email hey.abhijith@gmail.com, or find zoxilsi on GitHub, LinkedIn, X, and Instagram.',
+    title: 'Contact zoxilsi · email, GitHub, LinkedIn, X, Instagram',
+    description: 'Say hello to zoxilsi. Email hey.abhijith@gmail.com, or find @zoxilsi on GitHub, LinkedIn, X, and Instagram.',
     type: 'ContactPage',
+    image: { path: '/assets/og-contact.png', width: 1200, height: 630, alt: 'Contact zoxilsi: @zoxilsi on GitHub, LinkedIn, X, and Instagram.' },
     name: 'Contact',
     summary: 'Email address and social profiles.',
   },
