@@ -40,6 +40,33 @@ test('every indexable page has a title, description, canonical, and link preview
   assert.equal(descriptions.size, indexable.length, 'descriptions are unique');
 });
 
+test('zoxilsi is the name everywhere, and each page has its own link preview', async () => {
+  const previews = new Set();
+  for (const [, page] of indexable) {
+    const html = await read(page.file);
+    assert.match(page.title, /zoxilsi/, `${page.file}: title names zoxilsi`);
+    assert.equal(attr(html, /<meta name="author" content="([^"]+)"/), person.name, `${page.file}: author`);
+    const image = attr(html, /<meta property="og:image" content="([^"]+)"/);
+    assert.equal(attr(html, /<meta name="twitter:image" content="([^"]+)"/), image, `${page.file}: X uses the same preview`);
+    assert.ok(attr(html, /<meta property="og:image:alt" content="([^"]+)"/), `${page.file}: preview alt text`);
+    previews.add(image);
+  }
+  assert.equal(person.name, site.name, 'the person and the site share one name');
+  assert.equal(previews.size, indexable.length, 'every page has its own preview');
+});
+
+test('home screen and tab icons: manifest, favicon.ico, and their files exist', async () => {
+  const manifest = JSON.parse(await read('site.webmanifest'));
+  assert.equal(manifest.name, site.name);
+  for (const icon of manifest.icons) await assert.doesNotReject(stat(new URL(`.${icon.src}`, root)), `manifest icon ${icon.src} exists`);
+  await assert.doesNotReject(stat(new URL('favicon.ico', root)));
+  for (const page of Object.values(pages)) {
+    const html = await read(page.file);
+    assert.match(html, /<link rel="manifest" href="\/site\.webmanifest" \/>/, `${page.file}: manifest`);
+    assert.match(html, /<link rel="icon" href="\/favicon\.ico"/, `${page.file}: favicon.ico`);
+  }
+});
+
 test('the 404 page is not indexed and claims no canonical URL', async () => {
   const html = await read(pages.notFound.file);
   assert.match(html, /<meta name="robots" content="noindex" \/>/);
@@ -54,7 +81,7 @@ test('structured data describes zoxilsi as one person on every page', async () =
     const nodes = data['@graph'];
     const human = nodes.find(node => node['@type'] === 'Person');
     assert.equal(human?.name, person.name);
-    assert.equal(human?.alternateName, person.alternateName);
+    assert.equal(human?.alternateName, person.handle);
     assert.equal(human?.['@id'], `${site.url}/#person`);
     for (const profile of [socials.github, socials.linkedin, socials.twitter, socials.instagram]) assert.ok(human.sameAs.includes(profile), `${page.file}: sameAs ${profile}`);
     assert.ok(nodes.some(node => node['@type'] === 'WebSite'), `${page.file}: WebSite`);
@@ -84,7 +111,7 @@ test('robots.txt lets search and AI answer engines in and points to the sitemap'
 
 test('sitemap.xml lists every indexable page and its images, which exist', async () => {
   const sitemap = await read('sitemap.xml');
-  for (const [, page] of indexable) assert.ok(sitemap.includes(`<loc>${new URL(page.path, site.url).href}</loc>`), `sitemap: ${page.path}`);
+  for (const [, page] of indexable) assert.ok(sitemap.includes(`<loc>${new URL(page.path, site.url).href}</loc>\n    <lastmod>${site.updated}</lastmod>`), `sitemap: ${page.path} with lastmod`);
   assert.doesNotMatch(sitemap, /404/);
   for (const [, image] of sitemap.matchAll(/<image:loc>([^<]+)<\/image:loc>/g)) {
     await assert.doesNotReject(stat(new URL(`.${new URL(image).pathname}`, root)), `sitemap image ${image} exists`);

@@ -117,6 +117,7 @@ jigg-icon > svg { width: 100%; height: 100%; overflow: visible; }
 .prose p { color: var(--text); font-size: 16px; line-height: 1.68; text-wrap: pretty; }
 .prose p + p { margin-top: 12px; }
 .prose strong { color: var(--ink); font-weight: 560; }
+.lede .name { font-weight: 660; letter-spacing: -.015em; }
 .prose a, .link {
   color: var(--ink);
   text-decoration-line: underline;
@@ -139,6 +140,8 @@ jigg-icon > svg { width: 100%; height: 100%; overflow: visible; }
 .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 10px; }
 .label { display: inline-flex; align-items: center; gap: 7px; color: var(--muted); font-family: var(--hand-font); font-size: 23px; font-weight: 500; line-height: 1; transition: color 200ms; }
 .label jigg-icon { --s: 17px; translate: 0 1px; }
+/* zoxilsi, marked like a highlighter pass in the handwritten greeting. */
+.name-mark { margin-inline: -2px; padding-inline: 2px; border-radius: 2px; color: var(--ink); font-weight: inherit; background: linear-gradient(transparent 56%, color-mix(in oklab, var(--accent) 20%, transparent) 56% 94%, transparent 94%); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .section-link { display: inline-flex; align-items: center; gap: 6px; padding-block: 5px; margin-block: -5px; color: var(--muted); font-size: 13.5px; text-decoration: none; transition: color 150ms; }
 
 /* ── Projects: rows on the homepage ────────────────────────────────────── */

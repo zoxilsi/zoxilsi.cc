@@ -38,6 +38,14 @@ import('./icons.js').then(icons => {
   root.dataset.icons = 'unavailable';
 });
 
+/* ── Link previews ─────────────────────────────────────────────────────── */
+
+if (matchMedia('(hover: hover) and (pointer: fine)').matches && document.querySelector('[data-preview]')) {
+  const loadPreviews = () => import('./link-preview.js').then(module => module.initLinkPreviews(), () => {});
+  if ('requestIdleCallback' in window) requestIdleCallback(loadPreviews, { timeout: 1500 });
+  else setTimeout(loadPreviews, 300);
+}
+
 /* ── Reveal on scroll ──────────────────────────────────────────────────── */
 
 if (!reducedMotion.matches && 'IntersectionObserver' in window) {
