@@ -149,6 +149,8 @@ export function toggleTheme(button) {
     if (night) {
       sky.querySelector('.sky-thread').animate(frames(STEPS, p => ({
         transform: `translateX(${(x + Math.sin(p * Math.PI * 3) * 9 * (1 - p)).toFixed(1)}px) scaleY(${Math.max(0, moonY(p) - size * 0.42).toFixed(1)})`,
+        // The thread fades as the moon nears the bottom, so it never outlives it.
+        opacity: 1 - clamp((p - 0.45) / 0.4, 0, 1),
       })), options);
       stars = scatterStars(sky, { w, h, x, duration, shape: p => lerp(-40, h + 40, easeInOut(p)) });
     }
@@ -160,6 +162,7 @@ export function toggleTheme(button) {
     // Stars finish twinkling on the live page, then the layer goes.
     const linger = stars.length && !document.hidden ? 1500 : 0;
     sky.style.viewTransitionName = 'none';
+    for (const part of sky.querySelectorAll('.sky-thread, .sky-body')) part.remove();
     setTimeout(() => sky.remove(), linger);
   });
 }
