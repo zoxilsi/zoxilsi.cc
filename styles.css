@@ -4,8 +4,8 @@
 
 /* ── Tokens ────────────────────────────────────────────────────────────── */
 
-/* One white page. Colour is kept for small moments: the brand dot, link
-   underlines, and the live dot. */
+/* One white page, and its night. Colour is kept for small moments: the
+   brand dot, link underlines, and the live dot. */
 :root {
   color-scheme: light;
   --bg: #ffffff;
@@ -30,6 +30,22 @@
   --gutter: 24px;
   --header: 56px;
   --section: clamp(48px, 8vw, 64px);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0e0e11;
+  --ink: #f1f1f3;
+  --text: #a9a9b2;
+  --muted: #868690;
+  --faint: #5c5c66;
+  --line: #1c1c21;
+  --line-strong: #2a2a31;
+  --fill: #18181c;
+  --fill-strong: #232329;
+  --accent: #8c94ff;
+  --shadow: rgb(0 0 0 / .55);
+  --polaroid: #f3f2ec;
 }
 
 /* ── Base ──────────────────────────────────────────────────────────────── */
@@ -79,7 +95,7 @@ jigg-icon > svg { width: 100%; height: 100%; overflow: visible; }
   content: '';
   position: absolute;
   inset: 0;
-  background: rgb(255 255 255 / .82);
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
   -webkit-backdrop-filter: saturate(1.6) blur(14px);
   backdrop-filter: saturate(1.6) blur(14px);
   border-bottom: 1px solid var(--line);
@@ -108,6 +124,40 @@ jigg-icon > svg { width: 100%; height: 100%; overflow: visible; }
 :root[data-sound='off'] .sound-toggle { color: var(--muted); }
 :root[data-sound='off'] .sound-slash path { stroke-dashoffset: 0; }
 :root[data-sound='off'] .sound-on, :root:not([data-sound='off']) .sound-off { display: none; }
+
+/* Theme switch: a sun that turns into a crescent moon. */
+.theme-toggle { display: inline-grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 8px; background: transparent; color: var(--ink); cursor: pointer; transition: background-color 150ms, transform 200ms var(--ease-out); }
+.theme-toggle:active { transform: scale(.9); }
+.theme-glyph { width: 18px; height: 18px; overflow: visible; }
+.theme-core, .theme-cut, .theme-rays { transform-box: fill-box; transform-origin: center; transition: transform 620ms var(--ease-spring), opacity 300ms var(--ease-out); }
+.theme-core { fill: currentColor; transform: scale(.5); }
+.theme-cut { transform: translate(14px, -14px); }
+.theme-rays { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+:root[data-theme='dark'] .theme-core { transform: scale(1); }
+:root[data-theme='dark'] .theme-cut { transform: translate(5px, -4px); }
+:root[data-theme='dark'] .theme-rays { transform: rotate(-60deg) scale(.4); opacity: 0; }
+
+/* While the theme commits, nothing fades on its own; the switch still morphs. */
+.theme-instant *:not(.theme-glyph *), .theme-instant *::before, .theme-instant *::after { transition: none !important; }
+
+/* The old theme stays put; only the edge of the new one moves (theme.js). */
+::view-transition { pointer-events: none; }
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-group(theme-sky), ::view-transition-old(theme-sky), ::view-transition-new(theme-sky) { animation: none; }
+.theme-sky { position: fixed; inset: 0; z-index: 100; overflow: hidden; pointer-events: none; contain: strict; view-transition-name: theme-sky; }
+.sky-body { position: absolute; top: 0; left: 0; width: var(--size, 64px); height: var(--size, 64px); will-change: transform; }
+.sky-body svg { position: relative; display: block; width: 100%; height: 100%; overflow: visible; }
+.sky-body::before { content: ''; position: absolute; inset: -70%; border-radius: 50%; background: radial-gradient(closest-side, var(--glow), transparent); }
+.sky-thread { position: absolute; top: 0; left: 0; width: 1px; height: 1px; background: rgb(243 240 226 / .55); transform-origin: 0 0; will-change: transform; }
+.theme-sky-night .sky-body { --glow: rgb(243 240 226 / .22); }
+.theme-sky-night .sky-body svg { fill: #d9d4bf; }
+.sky-moon { fill: #f3f0e2; }
+.theme-sky-day .sky-body { --glow: rgb(255 176 32 / .3); }
+.theme-sky-day .sky-body svg { color: #ffb020; fill: currentColor; stroke: currentColor; }
+.sky-rays { fill: none; stroke-width: 3.4; stroke-linecap: round; transform-origin: 32px 32px; animation: sky-spin 3s linear infinite; }
+.sky-star { position: absolute; top: -7px; left: -7px; width: 14px; height: 14px; }
+.sky-star svg { display: block; width: 100%; height: 100%; fill: #fff4d4; }
+@keyframes sky-spin { to { rotate: 360deg; } }
 
 /* ── Intro ─────────────────────────────────────────────────────────────── */
 
@@ -189,7 +239,7 @@ jigg-icon > svg { width: 100%; height: 100%; overflow: visible; }
 }
 .pill jigg-icon { --s: 16px; }
 .pill:active { transform: scale(.97); }
-.pill-solid { background: var(--ink); color: #fff; }
+.pill-solid { background: var(--ink); color: var(--bg); }
 
 /* ── Rows (experience, education) ──────────────────────────────────────── */
 
@@ -274,7 +324,7 @@ jigg-icon > svg { width: 100%; height: 100%; overflow: visible; }
 @media (hover: hover) and (pointer: fine) {
   .brand:hover .brand-dot { transform: translate(-2px, 2px) rotate(45deg); }
   .site-nav a:hover { color: var(--ink); background: var(--fill); }
-  .sound-toggle:hover { color: var(--ink); background: var(--fill); }
+  .sound-toggle:hover, .theme-toggle:hover { color: var(--ink); background: var(--fill); }
 
   .prose a:hover, .link:hover { text-decoration-color: var(--accent); }
   .label[data-jiggicon-trigger]:hover { color: var(--ink); }
@@ -291,6 +341,7 @@ jigg-icon > svg { width: 100%; height: 100%; overflow: visible; }
 
   .pill:hover { background: var(--fill-strong); }
   .pill-solid:hover { background: #000; }
+  :root[data-theme='dark'] .pill-solid:hover { background: #fff; }
 
   .row:hover .row-leader { border-bottom-color: var(--muted); }
   .now-title a:hover .arrow { translate: 2px -2px; }

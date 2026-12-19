@@ -1,5 +1,6 @@
 import { socials } from './content.js';
 import { initVisitorCounter } from './visitor-counter.js';
+import { onThemeChange, toggleTheme } from './theme.js';
 
 initVisitorCounter();
 
@@ -17,11 +18,29 @@ const isPlainClick = event => !event.defaultPrevented && event.button === 0 && !
 const soundButtons = document.querySelectorAll('[data-sound-toggle]');
 for (const button of soundButtons) button.setAttribute('aria-pressed', String(root.dataset.sound !== 'off'));
 
+/* ── Theme ─────────────────────────────────────────────────────────────── */
+
+// The inline script in each page already set data-theme before first paint.
+let iconsModule = null;
+const themeButtons = document.querySelectorAll('[data-theme-toggle]');
+onThemeChange(theme => {
+  for (const button of themeButtons) button.setAttribute('aria-pressed', String(theme === 'dark'));
+});
+for (const button of themeButtons) {
+  button.addEventListener('click', () => {
+    toggleTheme(button);
+    const theme = root.dataset.theme;
+    iconsModule?.playThemeSound(theme);
+    announce(theme === 'dark' ? 'Dark theme.' : 'Light theme.');
+  });
+}
+
 /* ── Icons and sound ───────────────────────────────────────────────────── */
 
 // The icons load after the page so they never hold up the first paint.
 // If they fail, every icon keeps its reserved space and the page still works.
 import('./icons.js').then(icons => {
+  iconsModule = icons;
   icons.onSoundChange(on => {
     for (const button of soundButtons) button.setAttribute('aria-pressed', String(on));
   });
