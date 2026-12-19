@@ -22,6 +22,7 @@ import pin from '/vendor/jiggicons/icons/pin.js';
 import rocket from '/vendor/jiggicons/icons/rocket.js';
 import saved from '/vendor/jiggicons/icons/saved.js';
 import send from '/vendor/jiggicons/icons/send.js';
+import weatherMoon from '/vendor/jiggicons/icons/weather-moon.js';
 
 register(book, briefcase, campfire, clock, emojiLaugh, folder, headphones, key, laptop, lightbulb, mail, message, palette, pin, rocket, saved, send);
 define();
@@ -51,6 +52,12 @@ export function onSoundChange(listener) {
   listeners.add(listener);
   listener(soundOn);
   return () => listeners.delete(listener);
+}
+
+// The theme switch has no icon element of its own to play: night chimes
+// like the moon, and morning clicks on like a lightbulb.
+export function playThemeSound(theme) {
+  playSound(theme === 'dark' ? weatherMoon : lightbulb, { volume: 0.8 });
 }
 
 export function setSound(on) {

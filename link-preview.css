@@ -65,7 +65,7 @@
 .lp-ring-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
 .lp-story-emoji { position: absolute; top: 96px; left: calc(50% + 30px); display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--bg); color: var(--accent); box-shadow: 0 4px 12px -4px rgb(0 0 0 / .25); }
 .lp-story-name { margin-top: 12px; color: var(--ink); font-size: 14px; font-weight: 600; }
-.lp-story-host { color: #3b3b3b; font-family: var(--hand-font); font-size: 19px; font-weight: 500; line-height: 1.1; rotate: -2deg; }
+.lp-story-host { color: var(--text); font-family: var(--hand-font); font-size: 19px; font-weight: 500; line-height: 1.1; rotate: -2deg; }
 
 .link-preview[data-state='open'] .lp-story { animation: lp-bubble 620ms var(--ease-spring) backwards; }
 .link-preview[data-state='open'] .lp-ring::before { animation: lp-sweep 760ms var(--ease-out) 160ms forwards, lp-spin 9s linear 900ms infinite; }
@@ -159,3 +159,6 @@
 @media (prefers-reduced-motion: reduce) {
   .link-preview, .link-preview *, .link-preview *::before, .link-preview *::after { transition-duration: 0s !important; animation: none !important; }
 }
+
+/* The memo is paper in both themes, so it keeps the day's ink at night. */
+:root[data-theme='dark'] .lp-memo { --bg: #fdfdfb; --ink: #18181b; --text: #56565d; --muted: #77777f; --faint: #a8a8af; --line: #f0f0f2; --accent: #414bff; }
